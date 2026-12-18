@@ -1,0 +1,19 @@
+{
+  "name": "swordkill-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5740 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5741 --strictPort",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "galmuri": "^2.40.3"
+  }
+}
