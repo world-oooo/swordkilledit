@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core';
 import fs from 'fs';
 const [,, mode, ...rest] = process.argv;
 const URL = process.env.URL || 'http://127.0.0.1:5740/';
-const b = await chromium.launch({ args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
 const pg = await b.newPage({ viewport: { width: 960, height: 540 } });
 const errs=[]; pg.on('pageerror', e=>errs.push('ERR '+e.message+'\n'+e.stack)); pg.on('console', m=>{ if(m.type()==='error') errs.push('CONSOLE '+m.text()); });
 await pg.goto(URL);
