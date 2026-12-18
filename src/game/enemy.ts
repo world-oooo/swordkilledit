@@ -219,7 +219,7 @@ export function updateEnemy(w: World, e: Enemy, dt: number) {
       e.z = 10 + Math.sin(e.frameT * 4) * 3;
       if (e.state === 'move') {
         let tx = 0, ty = 0;
-        if (p.d < 140) { tx = -p.dx; ty = -p.dy; } else if (p.d > 230) { tx = p.dx; ty = p.dy; } else { tx = -p.dy; ty = p.dx; }
+        if (p.d < 110) { tx = -p.dx; ty = -p.dy; } else if (p.d > 200) { tx = p.dx; ty = p.dy; } else { tx = -p.dy; ty = p.dx; }
         steer(e, tx, ty, sp, 3, dt);
         if (e.cd <= 0 && hostile) {
           e.state = 'windup';

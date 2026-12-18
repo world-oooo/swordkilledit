@@ -112,7 +112,7 @@ export const MOBS: Record<string, MobDef> = {
   slime: { id: 'slime', name: '늪 슬라임', hp: 30, speed: 50, dmg: 1, radius: 11, behavior: 'hop', ember: [2, 4], blood: [0.7, 0.9, 0.2] },
   wraith: { id: 'wraith', name: '물에 잠긴 망령', hp: 32, speed: 58, dmg: 1, radius: 9, behavior: 'phase', ember: [2, 4], blood: [0.4, 0.9, 0.95], flying: true },
   imp: { id: 'imp', name: '용암 임프', hp: 30, speed: 60, dmg: 1, radius: 8, behavior: 'lob', ember: [3, 4], blood: [1, 0.5, 0.15], flying: true },
-  gargoyle: { id: 'gargoyle', name: '돌가죽 가고일', hp: 80, speed: 38, dmg: 2, radius: 13, behavior: 'shell', ember: [3, 5], blood: [0.4, 0.35, 0.33] },
+  gargoyle: { id: 'gargoyle', name: '돌가죽 가고일', hp: 66, speed: 38, dmg: 2, radius: 13, behavior: 'shell', ember: [3, 5], blood: [0.4, 0.35, 0.33] },
   knight: { id: 'knight', name: '흑기사', hp: 110, speed: 44, dmg: 2, radius: 13, behavior: 'brute', ember: [4, 6], blood: [0.55, 0.25, 0.8] },
   fiend: { id: 'fiend', name: '그림자 마귀', hp: 60, speed: 70, dmg: 2, radius: 10, behavior: 'blink', ember: [4, 6], blood: [0.6, 0.2, 0.9], flying: true },
 };
@@ -128,10 +128,10 @@ export interface BossDef {
 
 export const BOSSES: Record<string, BossDef> = {
   grok: { id: 'grok', name: '그록', title: '숲을 태운 도끼 군주', hp: 340, radius: 26, dmg: 2 },
-  raven: { id: 'raven', name: '레이븐', title: '빼앗긴 기사단장', hp: 560, radius: 18, dmg: 2 },
-  niren: { id: 'niren', name: '니렌', title: '가라앉은 결계의 사제', hp: 700, radius: 18, dmg: 2 },
-  caldera: { id: 'caldera', name: '칼데라', title: '화구에 잠든 고룡', hp: 1050, radius: 40, dmg: 3 },
-  baldak: { id: 'baldak', name: '발다크', title: '첫 번째 등불기사', hp: 1700, radius: 20, dmg: 3 },
+  raven: { id: 'raven', name: '레이븐', title: '빼앗긴 기사단장', hp: 500, radius: 18, dmg: 2 },
+  niren: { id: 'niren', name: '니렌', title: '가라앉은 결계의 사제', hp: 950, radius: 18, dmg: 2 },
+  caldera: { id: 'caldera', name: '칼데라', title: '화구에 잠든 고룡', hp: 950, radius: 40, dmg: 3 },
+  baldak: { id: 'baldak', name: '발다크', title: '첫 번째 등불기사', hp: 3800, radius: 20, dmg: 3 },
 };
 
 export type Slot = 'boots' | 'armor' | 'helmet' | 'gloves' | 'cape' | 'ring';

@@ -97,6 +97,7 @@ export class World {
   private emberPitch = 0;
   private emberPitchT = 0;
   private lastDeflect = 0;
+  private pendingBark: { at: number; who: Line['who']; text: string; boss: Boss } | null = null;
 
   constructor(public r: Renderer, public a: Assets, public input: Input, public ui: UI, public save: SaveData) {
     this.text = new TextSprites(r);
@@ -877,7 +878,8 @@ export class World {
     if (lines.phase[0]) this.ui.bark(lines.phase[0].who, lines.phase[0].text);
     if (lines.phase2?.[0]) {
       const l = lines.phase2[0];
-      setTimeout(() => this.ui.bark(l.who, l.text), 2600);
+      // game-time delay: pausing, dying or leaving the fight cancels it
+      this.pendingBark = { at: this.time + 2.6, who: l.who, text: l.text, boss: b };
     }
     this.sfx('roar', { pitch: 0.8 });
     this.shake(0.6);
@@ -1338,6 +1340,11 @@ export class World {
     for (const e of this.enemies) if (e.state !== 'dead') updateEnemy(this, e, dt);
     this.enemies = this.enemies.filter((e) => e.state !== 'dead');
     if (this.boss) updateBoss(this, this.boss, dt);
+    const pb = this.pendingBark;
+    if (pb && this.time >= pb.at) {
+      this.pendingBark = null;
+      if (this.boss === pb.boss && !pb.boss.dead && this.player.alive) this.ui.bark(pb.who, pb.text);
+    }
     this.updateBullets(dt);
     this.updateTeles(dt);
     this.updatePickups(dt);
@@ -1368,7 +1375,7 @@ export class World {
     }
     if (this.mode === 'run') {
       this.updateWaves(dt);
-      this.checkExit();
+      this.checkExit(dt);
     }
     this.interact = !this.cine && this.player.alive ? this.findInteract() : null;
     if (this.interact && this.input.hit('interact')) {
@@ -1606,7 +1613,7 @@ export class World {
       this.run.bestCombo = Math.max(this.run.bestCombo, this.run.combo);
       this.run.hits += hits;
       this.sfx(crits ? 'crit' : 'hit', { pitch: this.rng.range(0.92, 1.08) });
-      const per = sw.heal ? 16 : s.lifesteal;
+      const per = sw.heal ? 24 : s.lifesteal;
       if (per > 0) {
         this.healHits += hits;
         if (this.healHits >= per) {
@@ -1787,11 +1794,11 @@ export class World {
     }
   }
 
-  private checkExit() {
+  private checkExit(dt: number) {
     const p = this.player;
     if (this.transit || this.cine || !p.alive) {
       if (this.transit) {
-        this.transit.t += 1 / 60;
+        this.transit.t += dt;
         if (this.transit.t > 0.2 && !this.transit.done) {
           this.transit.done = true;
           const d = this.transit.dir;

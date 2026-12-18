@@ -170,7 +170,7 @@ function* ravenThrust(w: World, b: Boss): Gen {
     stop(b);
     b.pose = 'windup';
     const a = angTo(w, b);
-    const dur = b.phase === 2 ? 0.42 : 0.55;
+    const dur = b.phase === 2 ? 0.5 : 0.6;
     w.tele({ kind: 'line', x: b.x, y: b.y - 8, ang: a, len: 290, w: 26, dur });
     yield dur;
     b.pose = 'thrust';
@@ -196,20 +196,23 @@ function* ravenFog(w: World, b: Boss): Gen {
   b.contact = false;
   yield 0.35;
   const pa = w.player.aim + Math.PI;
-  const s = w.clampToRoom(w.player.x + Math.cos(pa) * 48, w.player.y + Math.sin(pa) * 40, b.r);
+  const s = w.clampToRoom(w.player.x + Math.cos(pa) * 56, w.player.y + Math.sin(pa) * 46, b.r);
   b.x = s.x;
   b.y = s.y;
   w.fogFx(b.x, b.y);
   const a = angTo(w, b);
   b.face = Math.cos(a) >= 0 ? 1 : -1;
-  w.tele({ kind: 'cone', x: b.x, y: b.y, ang: a, len: 76, w: 2.3, dur: 0.48 });
+  // he lands behind you: give an ear cue and enough time to read it (was 0.48s, unreadable for new players)
+  const tele = b.phase === 2 ? 0.55 : 0.65;
+  w.tele({ kind: 'cone', x: b.x, y: b.y, ang: a, len: 80, w: 2.2, dur: tele });
+  w.sfx('block', { pitch: 0.55, vol: 0.55 });
   b.alpha = 0.55;
-  yield 0.48;
+  yield tele;
   b.alpha = 1;
   b.inv = false;
   b.contact = true;
   b.pose = 'thrust';
-  w.hurtCone(b.x, b.y, a, 76, 2.3, 2);
+  w.hurtCone(b.x, b.y, a, 80, 2.2, b.phase === 2 ? 2 : 1);
   w.slashFx(b.x, b.y - 14, a, 64, [0.6, 0.75, 1]);
   w.sfx('swing', { pitch: 0.8 });
   yield 0.55;
@@ -366,9 +369,11 @@ function* calderaFly(w: World, b: Boss): Gen {
     b.y = lerp(b.y, w.player.y, 0.12);
     yield 0.05;
   }
-  const R = 86;
-  w.tele({ kind: 'circle', x: b.x, y: b.y, r: R, dur: 0.75 });
-  yield 0.75;
+  // the shadow follows you, so the circle starts centred on the player: walking out of
+  // R+12 at 118px/s must fit inside the warning (old 86px / 0.75s needed 0.83s: dash-only)
+  const R = 76;
+  w.tele({ kind: 'circle', x: b.x, y: b.y, r: R, dur: 1.0 });
+  yield 1.0;
   for (let k = 0; k < 5; k++) {
     b.z = Math.max(0, b.z - 50);
     yield 0.025;
@@ -377,7 +382,7 @@ function* calderaFly(w: World, b: Boss): Gen {
   b.pose = 'land';
   b.inv = false;
   b.contact = true;
-  w.hurtCircle(b.x, b.y, R, 3);
+  w.hurtCircle(b.x, b.y, R, b.phase === 2 ? 3 : 2);
   ring(w, b.x, b.y - 10, 20, 125, [1, 0.55, 0.2], 'fire', Math.random());
   w.impact(b.x, b.y, 1.4, [1, 0.55, 0.2]);
   if (b.phase === 2) {
@@ -398,7 +403,7 @@ function* calderaMeteor(w: World, b: Boss): Gen {
     w.tele({
       kind: 'circle', x: s.x, y: s.y, r: 32, dur: 1.0, color: [1, 0.45, 0.12],
       done: () => {
-        w.hurtCircle(s.x, s.y, 32, 2);
+        w.hurtCircle(s.x, s.y, 32, 1);
         w.impact(s.x, s.y, 0.5, [1, 0.5, 0.15]);
         ring(w, s.x, s.y - 4, 6, 90, [1, 0.55, 0.2], 'fire', Math.random());
       },
@@ -439,9 +444,9 @@ function* baldakCast(w: World, b: Boss): Gen {
   yield 0.4;
   ring(w, b.x, b.y - 30, 16, 88, [0.75, 0.35, 1], 'dark', Math.random() + TAU / 32);
   yield 0.3;
-  const homing = b.phase === 2 ? 5 : 3;
+  const homing = b.phase === 2 ? 6 : 4;
   for (let i = 0; i < homing; i++) {
-    w.shoot(b.x, b.y - 30, angTo(w, b) + (i - (homing - 1) / 2) * 0.5, 100, { kind: 'dark', color: [0.95, 0.4, 1], dmg: 1, r: 6, turn: 1.7, life: 4.5 });
+    w.shoot(b.x, b.y - 30, angTo(w, b) + (i - (homing - 1) / 2) * 0.5, 100, { kind: 'dark', color: [0.95, 0.4, 1], dmg: 1, r: 6, turn: 2.0, life: 4.5 });
   }
   yield 1.0;
   b.pose = 'idle';
@@ -478,9 +483,9 @@ function* baldakNova(w: World, b: Boss): Gen {
   yield 0.5;
   let a = Math.random() * TAU;
   for (let t = 0; t < 3.0; t += 0.1) {
-    for (let k = 0; k < 3; k++) w.shoot(b.x, b.y - 30, a + (k * TAU) / 3, 100, { kind: 'dark', color: [0.8, 0.3, 1], dmg: 1, r: 5 });
+    for (let k = 0; k < 3; k++) w.shoot(b.x, b.y - 30, a + (k * TAU) / 3, 112, { kind: 'dark', color: [0.8, 0.3, 1], dmg: 1, r: 5 });
     a += 0.27;
-    if (Math.round(t * 10) % 10 === 0) ring(w, b.x, b.y - 30, 12, 70, [1, 0.5, 0.9], 'orb', a);
+    if (Math.round(t * 10) % 5 === 0) ring(w, b.x, b.y - 30, 12, 70, [1, 0.5, 0.9], 'orb', a);
     yield 0.1;
   }
   yield 0.8;
@@ -488,8 +493,17 @@ function* baldakNova(w: World, b: Boss): Gen {
 }
 
 // ---------------- shared ----------------
-function* phaseShift(w: World, b: Boss): Gen {
+/** a pattern can be cut off mid-way (phase change): undo whatever it left half-done */
+function settle(b: Boss) {
   stop(b);
+  b.alpha = 1;
+  b.z = 0;
+  b.contact = true;
+  b.lockFace = false;
+}
+
+function* phaseShift(w: World, b: Boss): Gen {
+  settle(b);
   b.inv = true;
   b.pose = b.id === 'baldak' ? 'true' : b.id === 'grok' ? 'rage' : b.id === 'niren' ? 'curse' : b.id === 'caldera' ? 'breath' : 'windup';
   w.bossPhase(b);
@@ -577,7 +591,9 @@ export function updateBoss(w: World, b: Boss, dt: number) {
     const r = b.gen.next();
     if (r.done) {
       b.gen = null;
-      b.wait = Math.max(b.wait, 0) + (b.phase === 2 ? 0.15 : 0.35);
+      // the last boss gives less breathing room between patterns
+      const gap = b.id === 'baldak' ? (b.phase === 2 ? 0.05 : 0.2) : b.phase === 2 ? 0.15 : 0.35;
+      b.wait = Math.max(b.wait, 0) + gap;
     } else b.wait += r.value;
   }
   if (!b.lockFace && b.pose !== 'spin') {
