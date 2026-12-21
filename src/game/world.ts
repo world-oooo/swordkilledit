@@ -1283,7 +1283,7 @@ export class World {
           this.narrate([`출정 ${s.runs}회 · 쓰러뜨린 적 ${s.kills}`, `가장 멀리 간 곳: ${best}`, s.clears ? `흑요성을 ${s.clears}번 밝혔다. 최단 기록 ${fmtTime(s.bestTime)}` : '흑요성의 어둠은 아직 걷히지 않았다.']);
         },
       });
-      consider(dist(p.x, p.y, 478, 66), 44, { label: '사당', x: 478, y: -10, act: () => this.narrate(['목검이 천 년 동안 꽂혀 있던 자리다.', '받침돌에 남은 홈이 손때로 반들반들하다.']) });
+      consider(dist(p.x, p.y, 478, 66), 44, { label: '사당', x: 478, y: -10, act: () => this.narrate(['목검이 천 년 동안 꽂혀 있던 자리다.', '받침돌 옆면에 지워져 가는 글씨가 있다. 「그를 혼자 두지 않는다」.']) });
       consider(dist(p.x, p.y, this.W / 2, 250), 40, {
         label: '화톳불 쬐기', x: this.W / 2, y: 196, act: () => {
           this.player.hp = this.stats.maxHp;

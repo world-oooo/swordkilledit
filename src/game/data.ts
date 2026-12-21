@@ -25,7 +25,7 @@ export interface Region {
 
 export const REGIONS: Region[] = [
   {
-    id: 'forest', index: 0, name: '속삭이는 숲', sub: '그록의 도끼가 지나간 자리',
+    id: 'forest', index: 0, name: '속삭이는 숲', sub: '첫 번째 심지가 불탄 자리',
     ambient: [0.42, 0.5, 0.52], clear: [0.06, 0.09, 0.07], tint: [1.0, 1.02, 0.98], saturation: 1.08,
     mobs: ['goblin', 'wolf'], boss: 'grok', music: 'forest', particle: 'leaves',
     obstacles: ['forest.boulder', 'forest.log', 'forest.thorns', 'forest.bush', 'forest.mushroom', 'forest.shrine', 'forest.deadtree'],
@@ -33,7 +33,7 @@ export const REGIONS: Region[] = [
     lights: ['forest.torch'], lightColor: [1, 0.62, 0.3],
   },
   {
-    id: 'ruins', index: 1, name: '함락된 성벽도시 할데른', sub: '기사단이 마지막까지 버틴 곳',
+    id: 'ruins', index: 1, name: '함락된 성벽도시 할데른', sub: '맹세를 저버린 왕국의 마지막 성벽',
     ambient: [0.4, 0.42, 0.55], clear: [0.06, 0.06, 0.09], tint: [0.98, 0.99, 1.04], saturation: 0.92,
     mobs: ['hollow', 'archer'], boss: 'raven', music: 'ruins', particle: 'ash',
     obstacles: ['ruins.pillar', 'ruins.rubble', 'ruins.cart', 'ruins.statue', 'ruins.well', 'ruins.sandbags', 'ruins.fountain', 'ruins.rack'],
@@ -41,7 +41,7 @@ export const REGIONS: Region[] = [
     lights: ['ruins.lamp', 'ruins.candles'], lightColor: [1, 0.7, 0.4],
   },
   {
-    id: 'swamp', index: 2, name: '침묵의 늪', sub: '빛을 붙들다 가라앉은 사제의 무덤',
+    id: 'swamp', index: 2, name: '침묵의 늪', sub: '결계를 붙든 사제가 가라앉은 호수',
     ambient: [0.34, 0.48, 0.42], clear: [0.04, 0.08, 0.07], tint: [0.96, 1.04, 0.98], saturation: 0.95,
     mobs: ['slime', 'wraith'], boss: 'niren', music: 'swamp', particle: 'spores',
     obstacles: ['swamp.tree', 'swamp.stump', 'swamp.mushroom', 'swamp.cauldron', 'swamp.bones', 'swamp.idol', 'swamp.boat', 'swamp.reeds'],
@@ -49,7 +49,7 @@ export const REGIONS: Region[] = [
     lights: ['swamp.lantern', 'swamp.fungi'], lightColor: [0.55, 1, 0.6],
   },
   {
-    id: 'volcano', index: 3, name: '칼데라 화구', sub: '천 년 묵은 용이 잠든 둥지',
+    id: 'volcano', index: 3, name: '칼데라 화구', sub: '첫 등불기사를 태워 나른 고룡의 둥지',
     ambient: [0.5, 0.36, 0.32], clear: [0.09, 0.04, 0.03], tint: [1.05, 0.98, 0.94], saturation: 1.05,
     mobs: ['imp', 'gargoyle'], boss: 'caldera', music: 'volcano', particle: 'embers',
     obstacles: ['volcano.crystal', 'volcano.column', 'volcano.skull', 'volcano.ribs', 'volcano.boulder', 'volcano.sword', 'volcano.gold', 'volcano.vent', 'volcano.egg'],
@@ -57,7 +57,7 @@ export const REGIONS: Region[] = [
     lights: ['volcano.brazier'], lightColor: [1, 0.5, 0.2],
   },
   {
-    id: 'castle', index: 4, name: '흑요성', sub: '어둠의 군주가 기다리는 옥좌',
+    id: 'castle', index: 4, name: '흑요성', sub: '천 년 동안 한 사람이 밤을 품은 곳',
     ambient: [0.36, 0.32, 0.48], clear: [0.05, 0.03, 0.07], tint: [1.0, 0.97, 1.05], saturation: 0.95,
     mobs: ['knight', 'fiend'], boss: 'baldak', music: 'castle', particle: 'void',
     obstacles: ['castle.pillar', 'castle.candelabra', 'castle.armor', 'castle.cage', 'castle.coffin', 'castle.banner', 'castle.gargoyle', 'castle.books', 'castle.skulls', 'castle.chandelier'],
@@ -82,12 +82,12 @@ export interface SwordDef {
 }
 
 export const SWORDS: SwordDef[] = [
-  { id: 0, frame: 'sword0', name: '연습용 목검', lore: '세계수의 마지막 가지를 깎아 만든 목검. 이가 빠지고 금이 갔는데, 그 금 사이로 아직 온기가 새어 나온다.', dmg: 3, rate: 2.3, range: 40, arc: 1.9, color: [1, 0.62, 0.3] },
-  { id: 1, frame: 'sword1', name: '녹슨 철검', lore: '목검의 껍질이 갈라지자 안에서 녹슨 쇠가 드러났다. 누군가 아주 오래전에 이 검을 나무 속에 숨겨 두었다.', dmg: 5, rate: 2.4, range: 44, arc: 2.0, color: [1, 0.55, 0.3] },
-  { id: 2, frame: 'sword2', name: '기사단의 강철검', lore: '에이렌 기사단장 레이븐의 검. 칼자루의 까마귀 문장은 닳아서 거의 보이지 않는다. 그는 이 검으로 세린에게 처음 검 쥐는 법을 가르쳤다.', dmg: 7, rate: 2.8, range: 48, arc: 2.1, color: [0.75, 0.88, 1] },
-  { id: 3, frame: 'sword3', name: '룬이 깃든 마검', lore: '늪의 사제 니렌이 마지막까지 붙들고 있던 결계의 룬이 검에 새겨졌다. 휘두를 때마다 룬이 떨어져 나가 앞으로 날아간다.', dmg: 9, rate: 2.7, range: 50, arc: 2.1, color: [0.35, 1, 0.85], wave: { dmg: 0.6, speed: 260, range: 150 } },
-  { id: 4, frame: 'sword4', name: '용살의 화염검', lore: '칼데라의 심장 불꽃을 삼킨 검. 닿는 것을 태우고, 쥔 사람의 손은 태우지 않는다. 용은 끝까지 그 이유를 알고 있었다.', dmg: 12, rate: 2.6, range: 54, arc: 2.2, color: [1, 0.45, 0.15], wave: { dmg: 0.7, speed: 280, range: 170 }, burn: 6 },
-  { id: 5, frame: 'sword5', name: '빛의 성검 「에이렌」', lore: '천 년 동안 나무 속에서 잠들어 있던 빛. 처음부터 이 검은 하나였다. 껍질이 한 겹씩 벗겨졌을 뿐이다.', dmg: 16, rate: 3.0, range: 60, arc: 2.4, color: [1, 0.92, 0.55], wave: { dmg: 0.9, speed: 320, range: 220 }, burn: 4, heal: true },
+  { id: 0, frame: 'sword0', name: '연습용 목검', lore: '세계수의 마지막 가지를 서툰 손으로 깎은 목검. 손잡이에 베인 피가 배어 있고, 금 간 틈으로 아직 온기가 새어 나온다.', dmg: 3, rate: 2.3, range: 40, arc: 1.9, color: [1, 0.62, 0.3] },
+  { id: 1, frame: 'sword1', name: '녹슨 철검', lore: '그록이 삼켰던 숲의 심지가 돌아오자 목검 껍질이 갈라졌다. 안에는 천 년 전 첫 등불기사가 쓰던 쇠가 숨어 있었다.', dmg: 5, rate: 2.4, range: 44, arc: 2.0, color: [1, 0.55, 0.3] },
+  { id: 2, frame: 'sword2', name: '기사단의 강철검', lore: '등불기사단장 레이븐의 검. 서른 해 전 흑요성 문 앞에서 한 번 내려놓았던 검이다. 그는 이 검으로 세린에게 처음 검 쥐는 법을 가르쳤다.', dmg: 7, rate: 2.8, range: 48, arc: 2.1, color: [0.75, 0.88, 1] },
+  { id: 3, frame: 'sword3', name: '룬이 깃든 마검', lore: '늪의 사제 니렌이 마지막까지 붙들고 있던 결계의 룬. 휘두를 때마다 룬이 떨어져 나가 앞으로 날아가고, 그때마다 흑요성의 봉인도 한 겹씩 얇아진다.', dmg: 9, rate: 2.7, range: 50, arc: 2.1, color: [0.35, 1, 0.85], wave: { dmg: 0.6, speed: 260, range: 150 } },
+  { id: 4, frame: 'sword4', name: '용살의 화염검', lore: '칼데라의 심장 불꽃을 삼킨 검. 닿는 것을 태우고, 쥔 사람의 손은 태우지 않는다. 천 년 전 용은 같은 불로 첫 등불기사를 흑요성까지 날랐다.', dmg: 12, rate: 2.6, range: 54, arc: 2.2, color: [1, 0.45, 0.15], wave: { dmg: 0.7, speed: 280, range: 170 }, burn: 6 },
+  { id: 5, frame: 'sword5', name: '빛의 성검 「에이렌」', lore: '천 년 동안 나무 속에서 잠들어 있던 빛. 이 검을 완성한 사람이 다음 그릇이 된다는 것이 옛 서약이었다. 세린은 그 서약을 다시 썼다.', dmg: 16, rate: 3.0, range: 60, arc: 2.4, color: [1, 0.92, 0.55], wave: { dmg: 0.9, speed: 320, range: 220 }, burn: 4, heal: true },
 ];
 
 export interface MobDef {
@@ -127,11 +127,11 @@ export interface BossDef {
 }
 
 export const BOSSES: Record<string, BossDef> = {
-  grok: { id: 'grok', name: '그록', title: '숲을 태운 도끼 군주', hp: 340, radius: 26, dmg: 2 },
-  raven: { id: 'raven', name: '레이븐', title: '빼앗긴 기사단장', hp: 500, radius: 18, dmg: 2 },
-  niren: { id: 'niren', name: '니렌', title: '가라앉은 결계의 사제', hp: 950, radius: 18, dmg: 2 },
-  caldera: { id: 'caldera', name: '칼데라', title: '화구에 잠든 고룡', hp: 950, radius: 40, dmg: 3 },
-  baldak: { id: 'baldak', name: '발다크', title: '첫 번째 등불기사', hp: 3800, radius: 20, dmg: 3 },
+  grok: { id: 'grok', name: '그록', title: '심지를 삼킨 도끼 군주', hp: 340, radius: 26, dmg: 2 },
+  raven: { id: 'raven', name: '레이븐', title: '문 앞에서 돌아선 기사단장', hp: 500, radius: 18, dmg: 2 },
+  niren: { id: 'niren', name: '니렌', title: '결계를 놓지 못한 사제', hp: 950, radius: 18, dmg: 2 },
+  caldera: { id: 'caldera', name: '칼데라', title: '첫 등불을 나른 고룡', hp: 950, radius: 40, dmg: 3 },
+  baldak: { id: 'baldak', name: '발다크', title: '천 년의 그릇', hp: 3800, radius: 20, dmg: 3 },
 };
 
 export type Slot = 'boots' | 'armor' | 'helmet' | 'gloves' | 'cape' | 'ring';
